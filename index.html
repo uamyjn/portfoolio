@@ -1,0 +1,1471 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JIWON YOUN — Humanist Sociology &amp; Data Structuring Portfolio</title>
+  <meta
+    name="description"
+    content="고려대학교 사회학과 윤지원의 포트폴리오 웹사이트. 지식그래프 DB(마르크스 아카이브)와 청소년 AI 리터러시 지원 사업(LINK:AI)을 비롯한 학술·기획 프로젝트를 소개합니다."
+  />
+  <meta property="og:title" content="JIWON YOUN — Humanist Sociology & Data Structuring Portfolio" />
+  <meta
+    property="og:description"
+    content="사상의 계보를 구조화하고, 기술의 문턱을 낮춥니다. 고려대학교 사회학과 윤지원의 포트폴리오입니다."
+  />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Pretendard Variable Webfont (CDN) -->
+  <link
+    rel="stylesheet"
+    as="style"
+    crossorigin
+    href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
+  />
+
+  <!-- Tailwind CSS (CDN) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF9F6',
+            linen: '#F3F1EC',
+            ink: '#18181B',
+            muted: '#52525B',
+            hairline: '#E7E5E4',
+          },
+          fontFamily: {
+            sans: [
+              '"Pretendard Variable"',
+              'Pretendard',
+              '-apple-system',
+              'BlinkMacSystemFont',
+              '"Segoe UI"',
+              'Roboto',
+              '"Apple SD Gothic Neo"',
+              '"Noto Sans KR"',
+              'sans-serif',
+            ],
+          },
+          transitionTimingFunction: {
+            editorial: 'cubic-bezier(0.16, 1, 0.3, 1)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Lucide Icons (CDN) -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    :root {
+      --bg-cream: #FAF9F6;
+      --bg-linen: #F3F1EC;
+      --ink-primary: #18181B;
+      --ink-secondary: #52525B;
+      --border-soft: rgba(231, 229, 228, 0.85);
+    }
+
+    html {
+      background-color: var(--bg-cream);
+      color: var(--ink-primary);
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+
+    body {
+      background-color: var(--bg-cream);
+      color: var(--ink-primary);
+      overflow-x: hidden;
+    }
+
+    .text-balance {
+      text-wrap: balance;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Accessible Focus Ring */
+    a:focus-visible,
+    button:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 2px solid #18181B;
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+
+    /* Subtle Editorial Nav Underline */
+    .nav-link {
+      position: relative;
+    }
+
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 100%;
+      height: 1px;
+      background-color: #18181B;
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .nav-link:hover::after,
+    .nav-link:focus-visible::after {
+      transform: scaleX(1);
+    }
+
+    /* Watercolor Atmospheric Motion (Compositor-Only Transform & Opacity) */
+    @keyframes watercolorDriftA {
+      0%, 100% {
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+      50% {
+        transform: translate3d(18px, -14px, 0) scale(1.04);
+      }
+    }
+
+    @keyframes watercolorDriftB {
+      0%, 100% {
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+      50% {
+        transform: translate3d(-16px, 12px, 0) scale(1.05);
+      }
+    }
+
+    @keyframes watercolorDriftC {
+      0%, 100% {
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+      50% {
+        transform: translate3d(12px, 14px, 0) scale(0.97);
+      }
+    }
+
+    .wc-drift-a {
+      animation: watercolorDriftA 18s ease-in-out infinite;
+      will-change: transform;
+    }
+
+    .wc-drift-b {
+      animation: watercolorDriftB 22s ease-in-out infinite;
+      will-change: transform;
+    }
+
+    .wc-drift-c {
+      animation: watercolorDriftC 20s ease-in-out infinite;
+      will-change: transform;
+    }
+
+    /* Hero Multi-layer Radial Watercolor Washes */
+    .hero-watercolor-blue {
+      background: radial-gradient(
+        circle at 38% 42%,
+        rgba(147, 197, 253, 0.52) 0%,
+        rgba(165, 180, 252, 0.34) 38%,
+        rgba(199, 210, 254, 0.12) 64%,
+        rgba(250, 249, 246, 0) 78%
+      );
+      filter: blur(52px);
+      mix-blend-mode: multiply;
+    }
+
+    .hero-watercolor-lavender {
+      background: radial-gradient(
+        circle at 52% 48%,
+        rgba(244, 198, 224, 0.56) 0%,
+        rgba(233, 213, 255, 0.38) 40%,
+        rgba(252, 231, 243, 0.14) 68%,
+        rgba(250, 249, 246, 0) 80%
+      );
+      filter: blur(56px);
+      mix-blend-mode: multiply;
+    }
+
+    .hero-watercolor-sage {
+      background: radial-gradient(
+        circle at 46% 52%,
+        rgba(187, 232, 206, 0.54) 0%,
+        rgba(167, 243, 208, 0.28) 42%,
+        rgba(220, 252, 231, 0.1) 68%,
+        rgba(250, 249, 246, 0) 82%
+      );
+      filter: blur(54px);
+      mix-blend-mode: multiply;
+    }
+
+    .hero-watercolor-beige {
+      background: radial-gradient(
+        circle at 50% 50%,
+        rgba(245, 217, 179, 0.62) 0%,
+        rgba(253, 230, 188, 0.34) 44%,
+        rgba(243, 241, 236, 0.12) 70%,
+        rgba(250, 249, 246, 0) 82%
+      );
+      filter: blur(48px);
+      mix-blend-mode: multiply;
+    }
+
+    /* Project 1 Watercolor Surface: Blue & Purple Network Wave */
+    .wc-card-marx {
+      background-color: #F6F5F9;
+      background-image:
+        radial-gradient(65% 65% at 18% 24%, rgba(147, 197, 253, 0.62) 0%, rgba(147, 197, 253, 0) 70%),
+        radial-gradient(60% 65% at 80% 26%, rgba(196, 181, 253, 0.62) 0%, rgba(196, 181, 253, 0) 72%),
+        radial-gradient(58% 60% at 58% 82%, rgba(233, 213, 255, 0.52) 0%, rgba(233, 213, 255, 0) 72%),
+        radial-gradient(52% 52% at 24% 84%, rgba(243, 232, 214, 0.55) 0%, rgba(243, 232, 214, 0) 70%);
+    }
+
+    /* Project 2 Watercolor Surface: Sage Green & Warm Pink Organic Shapes */
+    .wc-card-linkai {
+      background-color: #F7F6F2;
+      background-image:
+        radial-gradient(64% 64% at 22% 28%, rgba(182, 224, 199, 0.65) 0%, rgba(182, 224, 199, 0) 70%),
+        radial-gradient(62% 62% at 80% 34%, rgba(246, 200, 212, 0.64) 0%, rgba(246, 200, 212, 0) 72%),
+        radial-gradient(58% 58% at 54% 84%, rgba(246, 220, 190, 0.62) 0%, rgba(246, 220, 190, 0) 72%),
+        radial-gradient(48% 50% at 18% 82%, rgba(213, 236, 221, 0.5) 0%, rgba(213, 236, 221, 0) 70%);
+    }
+
+    /* Delicate Paper Texture Overlay */
+    .paper-grain {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+    }
+
+    /* Project Card Hover Smooth Elevation */
+    .project-card {
+      transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+        box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1),
+        border-color 200ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 24px 48px -24px rgba(24, 24, 27, 0.14);
+      border-color: rgba(168, 162, 158, 0.7);
+    }
+
+    .project-card:hover .card-art-svg {
+      transform: scale(1.03);
+    }
+
+    .card-art-svg {
+      transition: transform 360ms cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: transform;
+    }
+
+    /* Modal Open / Close Transitions */
+    .modal-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 180ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .modal-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-panel {
+      opacity: 0;
+      transform: translate3d(0, 14px, 0) scale(0.985);
+      transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+        opacity 180ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .modal-backdrop.is-open .modal-panel {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    /* Subtle Modal Scrollbar */
+    .modal-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .modal-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .modal-scroll::-webkit-scrollbar-thumb {
+      background: rgba(168, 162, 158, 0.45);
+      border-radius: 9999px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      .wc-drift-a,
+      .wc-drift-b,
+      .wc-drift-c {
+        animation: none !important;
+      }
+      .project-card,
+      .card-art-svg,
+      .modal-backdrop,
+      .modal-panel,
+      .nav-link::after {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body id="top" class="bg-cream text-ink selection:bg-stone-200 selection:text-ink">
+  <!-- Top Navigation (Strict 3-Zone Editorial Contract) -->
+  <header class="sticky top-0 z-40 bg-[#FAF9F6]/82 backdrop-blur-md border-b border-stone-200/75">
+    <div class="max-w-6xl mx-auto px-6 sm:px-8 h-16 md:h-[72px] flex items-center justify-between gap-8">
+      <!-- Zone 1: Single Wordmark -->
+      <a
+        href="#top"
+        class="text-[15px] font-semibold tracking-[0.08em] text-ink whitespace-nowrap shrink-0 hover:opacity-75 transition-opacity duration-150"
+      >
+        JIWON YOUN
+      </a>
+
+      <!-- Zone 2: Clean Single-Line Navigation Links -->
+      <nav aria-label="주요 메뉴" class="hidden md:flex items-center gap-8 text-[14px] font-medium text-muted">
+        <a href="#about" class="nav-link hover:text-ink transition-colors duration-150 whitespace-nowrap shrink-0">About</a>
+        <a href="#projects" class="nav-link hover:text-ink transition-colors duration-150 whitespace-nowrap shrink-0">Projects</a>
+        <a href="#experience" class="nav-link hover:text-ink transition-colors duration-150 whitespace-nowrap shrink-0">Experience</a>
+        <a href="#skills" class="nav-link hover:text-ink transition-colors duration-150 whitespace-nowrap shrink-0">Skills</a>
+      </nav>
+
+      <!-- Zone 3: Single Primary Pill Action (+ Mobile Menu Toggle) -->
+      <div class="flex items-center gap-2 shrink-0">
+        <a
+          href="https://innatmang.ai.studio/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 rounded-full bg-ink text-cream px-4 py-2 text-[13px] font-medium hover:bg-zinc-800 transition-colors duration-150 whitespace-nowrap shrink-0"
+        >
+          <span>Archive Link</span>
+          <i data-lucide="arrow-up-right" class="w-3.5 h-3.5" aria-hidden="true"></i>
+        </a>
+
+        <button
+          id="mobile-menu-toggle"
+          type="button"
+          aria-label="메뉴 열기"
+          aria-expanded="false"
+          aria-controls="mobile-nav-panel"
+          class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-stone-200/90 bg-white/80 text-ink hover:bg-white transition-colors duration-150"
+        >
+          <i data-lucide="menu" class="w-4 h-4" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div
+      id="mobile-nav-panel"
+      class="hidden md:hidden border-t border-stone-200/80 bg-[#FAF9F6]/95 backdrop-blur-md"
+    >
+      <nav aria-label="모바일 메뉴" class="max-w-6xl mx-auto px-6 py-4 flex flex-col gap-1 text-[15px] font-medium text-muted">
+        <a href="#about" class="mobile-nav-link py-2.5 text-ink hover:opacity-75 transition-opacity">About</a>
+        <a href="#projects" class="mobile-nav-link py-2.5 text-ink hover:opacity-75 transition-opacity">Projects</a>
+        <a href="#experience" class="mobile-nav-link py-2.5 text-ink hover:opacity-75 transition-opacity">Experience</a>
+        <a href="#skills" class="mobile-nav-link py-2.5 text-ink hover:opacity-75 transition-opacity">Skills</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="about" class="relative overflow-hidden pt-20 pb-24 sm:pt-28 sm:pb-32 lg:pt-36 lg:pb-36">
+      <!-- Pure CSS + Organic SVG Watercolor Atmospheric Artwork -->
+      <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+        <!-- Multi-layer Blurred Radial Watercolor Washes -->
+        <div class="wc-drift-a hero-watercolor-blue absolute -top-24 -left-16 w-[34rem] h-[34rem] sm:w-[44rem] sm:h-[40rem] rounded-full opacity-90"></div>
+        <div class="wc-drift-b hero-watercolor-lavender absolute -top-12 right-[-8%] w-[32rem] h-[32rem] sm:w-[42rem] sm:h-[38rem] rounded-full opacity-90"></div>
+        <div class="wc-drift-c hero-watercolor-sage absolute top-[34%] right-[14%] w-[26rem] h-[26rem] sm:w-[34rem] sm:h-[30rem] rounded-full opacity-85"></div>
+        <div class="wc-drift-a hero-watercolor-beige absolute bottom-[-14%] left-[22%] w-[30rem] h-[24rem] sm:w-[40rem] sm:h-[28rem] rounded-full opacity-90"></div>
+
+        <!-- Organic Layered Watercolor SVG Pigment Blooms -->
+        <svg
+          class="absolute inset-0 w-full h-full opacity-75"
+          viewBox="0 0 1440 760"
+          preserveAspectRatio="xMidYMid slice"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <defs>
+            <filter id="hero-wash-blur" x="-20%" y="-20%" width="140%" height="140%">
+              <feGaussianBlur stdDeviation="38" />
+            </filter>
+            <linearGradient id="hero-ribbon-1" x1="120" y1="80" x2="1280" y2="640" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#93C5FD" stop-opacity="0.32" />
+              <stop offset="45%" stop-color="#E9D5FF" stop-opacity="0.28" />
+              <stop offset="100%" stop-color="#BBF7D0" stop-opacity="0.24" />
+            </linearGradient>
+            <linearGradient id="hero-ribbon-2" x1="1320" y1="120" x2="180" y2="620" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FBCFE8" stop-opacity="0.34" />
+              <stop offset="52%" stop-color="#FDE68A" stop-opacity="0.26" />
+              <stop offset="100%" stop-color="#BFDBFE" stop-opacity="0.2" />
+            </linearGradient>
+          </defs>
+
+          <!-- Translucent Organic Pigment Veils -->
+          <g filter="url(#hero-wash-blur)">
+            <path
+              d="M-80 180C120 40 390 12 610 132C830 252 1030 92 1280 148C1440 184 1520 310 1460 440C1390 590 1120 560 880 480C640 400 390 540 150 470C-40 414 -160 280 -80 180Z"
+              fill="url(#hero-ribbon-1)"
+            />
+            <path
+              d="M210 520C380 390 670 360 910 420C1150 480 1350 320 1510 380C1560 560 1310 720 1010 700C710 680 480 740 240 650C120 605 140 575 210 520Z"
+              fill="url(#hero-ribbon-2)"
+            />
+          </g>
+
+          <!-- Ultra-delicate Editorial Ink Contour Lines (Humanist Monograph Touch) -->
+          <path
+            d="M-40 530C210 440 450 560 720 470C990 380 1210 260 1490 310"
+            stroke="#18181B"
+            stroke-opacity="0.06"
+            stroke-width="1"
+          />
+          <path
+            d="M-20 580C260 510 520 620 810 515C1080 418 1280 330 1480 365"
+            stroke="#18181B"
+            stroke-opacity="0.045"
+            stroke-width="1"
+          />
+        </svg>
+
+        <!-- Fine Paper Grain Overlay -->
+        <div class="paper-grain absolute inset-0 opacity-70"></div>
+
+        <!-- Soft Fade into Cream Canvas at Bottom -->
+        <div
+          class="absolute inset-x-0 bottom-0 h-32"
+          style="background: linear-gradient(to bottom, rgba(250, 249, 246, 0) 0%, #FAF9F6 100%);"
+        ></div>
+      </div>
+
+      <!-- Hero Editorial Content -->
+      <div class="relative z-10 max-w-6xl mx-auto px-6 sm:px-8">
+        <div class="max-w-3xl">
+          <!-- Quiet Unboxed Eyebrow Metadata -->
+          <p class="text-[13px] sm:text-[14px] font-medium tracking-[0.04em] text-muted mb-6">
+            Humanist Sociology &amp; Data Structuring
+          </p>
+
+          <!-- Main Display Headline -->
+          <h1 class="text-balance text-[2.25rem] sm:text-[3.15rem] lg:text-[3.85rem] font-semibold tracking-[-0.032em] leading-[1.16] text-ink mb-7">
+            사상의 계보를 구조화하고,<br class="hidden sm:inline" />
+            기술의 문턱을 낮춥니다.
+          </h1>
+
+          <!-- Editorial Lead Copy -->
+          <p class="max-w-2xl text-[16px] sm:text-[18px] leading-[1.75] text-muted font-normal mb-10">
+            고려대학교 사회학과 윤지원입니다. 복잡한 사회 현상과 방대한 인문 텍스트 속에서 맥락을 읽어내고,
+            지식그래프 DB와 AI 리터러시 교육을 통해 누구나 이해할 수 있는 명확한 결과물을 만듭니다.
+          </p>
+
+          <!-- Two Pill-Shaped CTA Buttons -->
+          <div class="flex flex-wrap items-center gap-3.5">
+            <a
+              href="#projects"
+              class="inline-flex items-center justify-center gap-2 rounded-full bg-ink text-cream px-7 py-3.5 text-[15px] font-medium hover:bg-zinc-800 transition-colors duration-150 whitespace-nowrap shrink-0"
+            >
+              <span>프로젝트 살펴보기</span>
+              <i data-lucide="arrow-down" class="w-4 h-4" aria-hidden="true"></i>
+            </a>
+            <a
+              href="https://innatmang.ai.studio/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2 rounded-full border border-stone-300/90 bg-white/75 backdrop-blur-sm text-ink px-7 py-3.5 text-[15px] font-medium hover:border-ink hover:bg-white transition-colors duration-150 whitespace-nowrap shrink-0"
+            >
+              <span>마르크스 아카이브 웹</span>
+              <i data-lucide="arrow-up-right" class="w-4 h-4" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Projects Section (microsoft.ai Model Showcase Card Style) -->
+    <section id="projects" class="py-20 sm:py-28">
+      <div class="max-w-6xl mx-auto px-6 sm:px-8">
+        <!-- Section Header -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 sm:mb-14">
+          <div class="max-w-xl">
+            <p class="text-[13px] font-medium tracking-[0.04em] text-muted mb-2.5">
+              Featured Projects
+            </p>
+            <h2 class="text-balance text-[1.75rem] sm:text-[2.25rem] font-semibold tracking-[-0.025em] leading-[1.24] text-ink">
+              인문적 질문에서 출발해<br class="hidden sm:inline" />
+              구조화된 아카이브와 현장으로
+            </h2>
+          </div>
+          <p class="text-[14px] sm:text-[15px] leading-[1.65] text-muted max-w-sm">
+            각 프로젝트 카드를 클릭하면 문제 정의, 담당 역할, 정량적 성과와 사용 도구가 정리된 케이스 스터디를 확인할 수 있습니다.
+          </p>
+        </div>
+
+        <!-- 2-Column Showcase Cards -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <!-- Card 1: 마르크스 아카이브 -->
+          <article
+            data-project-trigger="marx-archive"
+            role="button"
+            tabindex="0"
+            aria-label="마르크스 아카이브: 서구 사회학의 계보 프로젝트 자세히 보기"
+            class="project-card group cursor-pointer flex flex-col rounded-3xl bg-white border border-stone-200/80 overflow-hidden"
+          >
+            <!-- Watercolor SVG Thumbnail: Blue & Purple Network Wave -->
+            <div class="relative aspect-[16/10] w-full overflow-hidden wc-card-marx border-b border-stone-200/60">
+              <div class="paper-grain absolute inset-0 opacity-75"></div>
+
+              <svg
+                class="card-art-svg relative z-10 w-full h-full"
+                viewBox="0 0 640 400"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+              >
+                <defs>
+                  <filter id="marx-blur" x="-25%" y="-25%" width="150%" height="150%">
+                    <feGaussianBlur stdDeviation="24" />
+                  </filter>
+                  <linearGradient id="marx-wave-fill-1" x1="40" y1="60" x2="600" y2="340" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#60A5FA" stop-opacity="0.34" />
+                    <stop offset="50%" stop-color="#818CF8" stop-opacity="0.30" />
+                    <stop offset="100%" stop-color="#C084FC" stop-opacity="0.26" />
+                  </linearGradient>
+                  <linearGradient id="marx-wave-fill-2" x1="580" y1="90" x2="80" y2="360" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#A78BFA" stop-opacity="0.32" />
+                    <stop offset="55%" stop-color="#93C5FD" stop-opacity="0.24" />
+                    <stop offset="100%" stop-color="#FDE68A" stop-opacity="0.22" />
+                  </linearGradient>
+                  <linearGradient id="marx-stroke-grad" x1="70" y1="190" x2="570" y2="210" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#4F46E5" stop-opacity="0.18" />
+                    <stop offset="50%" stop-color="#3B82F6" stop-opacity="0.5" />
+                    <stop offset="100%" stop-color="#7C3AED" stop-opacity="0.2" />
+                  </linearGradient>
+                </defs>
+
+                <!-- Soft Watercolor Pools -->
+                <g filter="url(#marx-blur)">
+                  <ellipse cx="190" cy="145" rx="150" ry="105" fill="#93C5FD" fill-opacity="0.45" />
+                  <ellipse cx="455" cy="150" rx="145" ry="110" fill="#C4B5FD" fill-opacity="0.48" />
+                  <ellipse cx="330" cy="275" rx="170" ry="95" fill="#DDD6FE" fill-opacity="0.4" />
+                  <path
+                    d="M-30 240C110 135 270 280 410 195C520 128 600 175 680 140L680 340C530 315 390 365 220 315C95 278 20 325 -30 290Z"
+                    fill="url(#marx-wave-fill-1)"
+                  />
+                  <path
+                    d="M-20 155C140 235 275 110 445 205C535 256 610 215 670 235L670 390H-20Z"
+                    fill="url(#marx-wave-fill-2)"
+                  />
+                </g>
+
+                <!-- Flowing Network Waves -->
+                <path
+                  d="M44 252C150 250 220 185 320 198C420 211 495 144 596 146"
+                  stroke="url(#marx-stroke-grad)"
+                  stroke-width="1.5"
+                />
+                <path
+                  d="M60 132C165 145 235 190 320 198C410 206 490 264 584 268"
+                  stroke="#4338CA"
+                  stroke-opacity="0.22"
+                  stroke-width="1.25"
+                />
+                <path
+                  d="M110 310C205 268 260 228 320 198C390 163 455 110 532 92"
+                  stroke="#6D28D9"
+                  stroke-opacity="0.2"
+                  stroke-width="1.1"
+                />
+                <path
+                  d="M126 96C200 122 252 162 320 198C392 236 452 292 524 316"
+                  stroke="#2563EB"
+                  stroke-opacity="0.18"
+                  stroke-width="1.1"
+                />
+
+                <!-- Delicate Constellation Orbit Rings Around Central Hub (Marx / 1844 Manuscripts) -->
+                <circle cx="320" cy="198" r="76" stroke="#312E81" stroke-opacity="0.11" stroke-dasharray="3 5" />
+                <circle cx="320" cy="198" r="126" stroke="#312E81" stroke-opacity="0.07" />
+
+                <!-- Secondary Genealogical Nodes -->
+                <g>
+                  <circle cx="152" cy="144" r="6" fill="#FFFFFF" fill-opacity="0.92" stroke="#4F46E5" stroke-opacity="0.45" stroke-width="1.5" />
+                  <circle cx="192" cy="242" r="5" fill="#FFFFFF" fill-opacity="0.9" stroke="#3B82F6" stroke-opacity="0.45" stroke-width="1.5" />
+                  <circle cx="242" cy="134" r="4.5" fill="#FFFFFF" fill-opacity="0.88" stroke="#6366F1" stroke-opacity="0.4" stroke-width="1.25" />
+                  <circle cx="248" cy="264" r="5.5" fill="#FFFFFF" fill-opacity="0.9" stroke="#7C3AED" stroke-opacity="0.42" stroke-width="1.4" />
+                  <circle cx="426" cy="144" r="6" fill="#FFFFFF" fill-opacity="0.92" stroke="#6D28D9" stroke-opacity="0.48" stroke-width="1.5" />
+                  <circle cx="446" cy="252" r="5.5" fill="#FFFFFF" fill-opacity="0.9" stroke="#4F46E5" stroke-opacity="0.45" stroke-width="1.4" />
+                  <circle cx="516" cy="162" r="4.5" fill="#FFFFFF" fill-opacity="0.85" stroke="#3B82F6" stroke-opacity="0.38" stroke-width="1.25" />
+                  <circle cx="512" cy="288" r="4.5" fill="#FFFFFF" fill-opacity="0.85" stroke="#7C3AED" stroke-opacity="0.38" stroke-width="1.25" />
+                  <circle cx="112" cy="248" r="3.5" fill="#4F46E5" fill-opacity="0.28" />
+                  <circle cx="548" cy="112" r="3.5" fill="#7C3AED" fill-opacity="0.28" />
+                </g>
+
+                <!-- Central Intellectual Hub Node (26 pts) -->
+                <circle cx="320" cy="198" r="24" fill="#FFFFFF" fill-opacity="0.52" />
+                <circle cx="320" cy="198" r="12" fill="#FFFFFF" stroke="#3730A3" stroke-opacity="0.72" stroke-width="2" />
+                <circle cx="320" cy="198" r="4.5" fill="#312E81" fill-opacity="0.85" />
+              </svg>
+            </div>
+
+            <!-- Card Body -->
+            <div class="flex flex-col flex-1 p-7 sm:p-9">
+              <div class="flex items-center gap-2 text-[13px] text-muted tabular-nums mb-3">
+                <span>Knowledge Graph DB</span>
+                <span aria-hidden="true">·</span>
+                <span>2026.09 – 2026.12</span>
+              </div>
+
+              <h3 class="text-[1.35rem] sm:text-[1.5rem] font-semibold tracking-[-0.02em] leading-[1.32] text-ink mb-3">
+                마르크스 아카이브: 서구 사회학의 계보
+              </h3>
+
+              <p class="text-[15px] leading-[1.68] text-muted mb-7 flex-1">
+                독일 관념론에서 비판이론·문화사회학까지의 사상사를 77개 노드와 205개 관계의 Neo4j 지식그래프로 구조화한 입문자용 인터랙티브 웹 아카이브입니다.
+              </p>
+
+              <div class="pt-5 border-t border-stone-200/75 flex items-center justify-between gap-4">
+                <span class="inline-flex items-center gap-1.5 text-[14px] font-medium text-ink">
+                  <span>자세히 보기</span>
+                  <i
+                    data-lucide="arrow-right"
+                    class="w-4 h-4 transition-transform duration-150 ease-editorial group-hover:translate-x-1"
+                    aria-hidden="true"
+                  ></i>
+                </span>
+                <span class="text-[12.5px] text-muted tabular-nums">77 Nodes · 205 Edges</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 2: LINK:AI -->
+          <article
+            data-project-trigger="link-ai"
+            role="button"
+            tabindex="0"
+            aria-label="LINK:AI — 청소년 AI 리터러시 지원 사업 프로젝트 자세히 보기"
+            class="project-card group cursor-pointer flex flex-col rounded-3xl bg-white border border-stone-200/80 overflow-hidden"
+          >
+            <!-- Watercolor SVG Thumbnail: Sage Green & Warm Pink Organic Shapes -->
+            <div class="relative aspect-[16/10] w-full overflow-hidden wc-card-linkai border-b border-stone-200/60">
+              <div class="paper-grain absolute inset-0 opacity-75"></div>
+
+              <svg
+                class="card-art-svg relative z-10 w-full h-full"
+                viewBox="0 0 640 400"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+              >
+                <defs>
+                  <filter id="linkai-blur" x="-25%" y="-25%" width="150%" height="150%">
+                    <feGaussianBlur stdDeviation="24" />
+                  </filter>
+                  <linearGradient id="linkai-leaf-1" x1="110" y1="65" x2="380" y2="330" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#86EFAC" stop-opacity="0.46" />
+                    <stop offset="55%" stop-color="#A7F3D0" stop-opacity="0.34" />
+                    <stop offset="100%" stop-color="#E7E5E4" stop-opacity="0.16" />
+                  </linearGradient>
+                  <linearGradient id="linkai-blush-1" x1="270" y1="70" x2="560" y2="335" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#F9A8D4" stop-opacity="0.42" />
+                    <stop offset="52%" stop-color="#FBCFE8" stop-opacity="0.34" />
+                    <stop offset="100%" stop-color="#FDE68A" stop-opacity="0.3" />
+                  </linearGradient>
+                </defs>
+
+                <!-- Soft Organic Watercolor Blooms -->
+                <g filter="url(#linkai-blur)">
+                  <path
+                    d="M95 190C95 110 175 58 268 78C345 94 388 168 354 242C322 312 228 338 156 300C108 274 95 235 95 190Z"
+                    fill="url(#linkai-leaf-1)"
+                  />
+                  <path
+                    d="M275 186C285 112 372 72 456 96C532 118 576 196 544 268C512 338 416 346 346 306C296 278 268 236 275 186Z"
+                    fill="url(#linkai-blush-1)"
+                  />
+                  <ellipse cx="328" cy="296" rx="168" ry="82" fill="#FDE68A" fill-opacity="0.36" />
+                </g>
+
+                <!-- Layered Translucent Organic Guidebook & Dialogue Silhouettes -->
+                <path
+                  d="M174 282C174 198 228 130 318 130C318 214 266 282 174 282Z"
+                  fill="#FFFFFF"
+                  fill-opacity="0.42"
+                  stroke="#3F6212"
+                  stroke-opacity="0.18"
+                  stroke-width="1.25"
+                />
+                <path
+                  d="M466 282C466 198 412 130 322 130C322 214 374 282 466 282Z"
+                  fill="#FFFFFF"
+                  fill-opacity="0.48"
+                  stroke="#9D174D"
+                  stroke-opacity="0.16"
+                  stroke-width="1.25"
+                />
+
+                <!-- Flowing Organic Bridge Curves (Human × AI Literacy) -->
+                <path
+                  d="M136 244C202 184 266 178 320 210C374 242 438 236 504 176"
+                  stroke="#18181B"
+                  stroke-opacity="0.18"
+                  stroke-width="1.35"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M168 156C222 126 274 140 320 176C366 212 422 222 478 190"
+                  stroke="#18181B"
+                  stroke-opacity="0.1"
+                  stroke-width="1.15"
+                  stroke-dasharray="4 5"
+                  stroke-linecap="round"
+                />
+
+                <!-- Quiet Organic Focal Rings -->
+                <circle cx="320" cy="210" r="46" stroke="#18181B" stroke-opacity="0.09" />
+                <circle cx="320" cy="210" r="10" fill="#FFFFFF" fill-opacity="0.92" stroke="#18181B" stroke-opacity="0.38" stroke-width="1.5" />
+                <circle cx="222" cy="196" r="5" fill="#FFFFFF" fill-opacity="0.88" stroke="#3F6212" stroke-opacity="0.45" stroke-width="1.4" />
+                <circle cx="418" cy="216" r="5" fill="#FFFFFF" fill-opacity="0.88" stroke="#9D174D" stroke-opacity="0.4" stroke-width="1.4" />
+              </svg>
+            </div>
+
+            <!-- Card Body -->
+            <div class="flex flex-col flex-1 p-7 sm:p-9">
+              <div class="flex items-center gap-2 text-[13px] text-muted tabular-nums mb-3">
+                <span>Social Impact &amp; AI</span>
+                <span aria-hidden="true">·</span>
+                <span>2026.02 – 2026.08</span>
+              </div>
+
+              <h3 class="text-[1.35rem] sm:text-[1.5rem] font-semibold tracking-[-0.02em] leading-[1.32] text-ink mb-3">
+                LINK:AI — 청소년 AI 리터러시 지원 사업
+              </h3>
+
+              <p class="text-[15px] leading-[1.68] text-muted mb-7 flex-1">
+                성북구 청소년 대상 실태조사를 바탕으로 20장 분량의 맞춤형 AI 리터러시 가이드북을 제작하고, 고등학생 실습 워크숍과 공공 협력 모델을 기획했습니다.
+              </p>
+
+              <div class="pt-5 border-t border-stone-200/75 flex items-center justify-between gap-4">
+                <span class="inline-flex items-center gap-1.5 text-[14px] font-medium text-ink">
+                  <span>자세히 보기</span>
+                  <i
+                    data-lucide="arrow-right"
+                    class="w-4 h-4 transition-transform duration-150 ease-editorial group-hover:translate-x-1"
+                    aria-hidden="true"
+                  ></i>
+                </span>
+                <span class="text-[12.5px] text-muted tabular-nums">20p Guidebook · Workshop</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Key Insights / Highlights Section (microsoft.ai Editorial Pull-Card Style) -->
+    <section id="insights" class="bg-linen border-y border-stone-200/75 py-20 sm:py-28">
+      <div class="max-w-6xl mx-auto px-6 sm:px-8">
+        <div class="max-w-xl mb-12 sm:mb-14">
+          <p class="text-[13px] font-medium tracking-[0.04em] text-muted mb-2.5">
+            Key Insights &amp; Highlights
+          </p>
+          <h2 class="text-balance text-[1.75rem] sm:text-[2.2rem] font-semibold tracking-[-0.025em] leading-[1.24] text-ink">
+            정량적 근거와 인문적 통찰이 만나는 지점
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Insight 1 -->
+          <div class="flex flex-col justify-between rounded-2xl bg-white border border-stone-200/80 p-8">
+            <div>
+              <p class="text-[12.5px] font-medium text-muted tabular-nums mb-5">01 · Knowledge Graph Analysis</p>
+              <p class="text-[1.45rem] sm:text-[1.6rem] font-semibold tracking-[-0.025em] text-ink tabular-nums mb-4">
+                77 Nodes · 205 Edges
+              </p>
+              <p class="text-[15px] leading-[1.7] text-muted">
+                독일 관념론에서 현대 사회이론까지 71개 전유 경로와 마르크스의 지적 허브 점수(26점) 정량 규명
+              </p>
+            </div>
+            <div class="mt-8 pt-4 border-t border-stone-200/70 text-[13px] text-muted">
+              마르크스 아카이브 · C팀 「인낫망」
+            </div>
+          </div>
+
+          <!-- Insight 2 -->
+          <div class="flex flex-col justify-between rounded-2xl bg-white border border-stone-200/80 p-8">
+            <div>
+              <p class="text-[12.5px] font-medium text-muted tabular-nums mb-5">02 · Field Research &amp; Education</p>
+              <p class="text-[1.45rem] sm:text-[1.6rem] font-semibold tracking-[-0.025em] text-ink tabular-nums mb-4">
+                20p AI Guidebook
+              </p>
+              <p class="text-[15px] leading-[1.7] text-muted">
+                교사·학생 실태조사 기반 청소년 눈높이 AI 리터러시 교재 제작 및 실습 워크숍 운영
+              </p>
+            </div>
+            <div class="mt-8 pt-4 border-t border-stone-200/70 text-[13px] text-muted">
+              LINK:AI · 고려대 지속가능원 체인지 메이커스
+            </div>
+          </div>
+
+          <!-- Insight 3 -->
+          <div class="flex flex-col justify-between rounded-2xl bg-white border border-stone-200/80 p-8">
+            <div>
+              <p class="text-[12.5px] font-medium text-muted tabular-nums mb-5">03 · Core Perspective</p>
+              <p class="text-[1.45rem] sm:text-[1.6rem] font-semibold tracking-[-0.025em] text-ink mb-4">
+                Humanist × Tech
+              </p>
+              <p class="text-[15px] leading-[1.7] text-muted">
+                원전 고증과 비판적 사고를 바탕으로 AI 환각을 통제하고 공공 협력 모델까지 확장하는 기획력
+              </p>
+            </div>
+            <div class="mt-8 pt-4 border-t border-stone-200/70 text-[13px] text-muted">
+              고려대학교 사회학과 · 인문 기반 기획
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Activities & Experience Section -->
+    <section id="experience" class="py-20 sm:py-28">
+      <div class="max-w-6xl mx-auto px-6 sm:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10">
+          <!-- Left Sticky Editorial Heading -->
+          <div class="lg:col-span-4">
+            <div class="lg:sticky lg:top-28">
+              <p class="text-[13px] font-medium tracking-[0.04em] text-muted mb-2.5">
+                Activities &amp; Experience
+              </p>
+              <h2 class="text-balance text-[1.75rem] sm:text-[2.2rem] font-semibold tracking-[-0.025em] leading-[1.24] text-ink mb-4">
+                학술 토론과 현장의 호흡을 함께 쌓아왔습니다
+              </h2>
+              <p class="text-[15px] leading-[1.7] text-muted">
+                텍스트를 깊이 읽고 논증하는 학회·독서 활동부터, 사람과 직접 부딪히며 운영 감각을 기른 교육·매장 현장 경험까지 균형 있게 이어가고 있습니다.
+              </p>
+            </div>
+          </div>
+
+          <!-- Right Clean Hairline List -->
+          <div class="lg:col-span-8">
+            <div class="border-t border-stone-200/85 divide-y divide-stone-200/85">
+              <!-- Activity 1 -->
+              <div class="py-7 sm:py-8 grid grid-cols-1 sm:grid-cols-12 gap-2.5 sm:gap-6 items-baseline">
+                <div class="sm:col-span-4 text-[13.5px] font-medium text-muted tabular-nums">
+                  2026.09 – 2026.12
+                </div>
+                <div class="sm:col-span-8">
+                  <h3 class="text-[1.125rem] font-semibold tracking-[-0.015em] text-ink mb-1.5">
+                    사회학과 법학회 「악법」
+                  </h3>
+                  <p class="text-[15px] leading-[1.68] text-muted">
+                    법학적 쟁점에 대한 부원 발제 기반 정기 학술 토론
+                  </p>
+                </div>
+              </div>
+
+              <!-- Activity 2 -->
+              <div class="py-7 sm:py-8 grid grid-cols-1 sm:grid-cols-12 gap-2.5 sm:gap-6 items-baseline">
+                <div class="sm:col-span-4 text-[13.5px] font-medium text-muted tabular-nums">
+                  2026.10 – 진행 중
+                </div>
+                <div class="sm:col-span-8">
+                  <h3 class="text-[1.125rem] font-semibold tracking-[-0.015em] text-ink mb-1.5">
+                    SPC 치폴레 (Chipotle)
+                  </h3>
+                  <p class="text-[15px] leading-[1.68] text-muted">
+                    외식업 프랜차이즈 매장 다이닝 및 카운터 운영 관리
+                  </p>
+                </div>
+              </div>
+
+              <!-- Activity 3 -->
+              <div class="py-7 sm:py-8 grid grid-cols-1 sm:grid-cols-12 gap-2.5 sm:gap-6 items-baseline">
+                <div class="sm:col-span-4 text-[13.5px] font-medium text-muted tabular-nums">
+                  2025.05 – 진행 중
+                </div>
+                <div class="sm:col-span-8">
+                  <h3 class="text-[1.125rem] font-semibold tracking-[-0.015em] text-ink mb-1.5">
+                    독서토론연합동아리 「북톡방」
+                  </h3>
+                  <p class="text-[15px] leading-[1.68] text-muted">
+                    월 2회 인문·사회 도서 정기 독서 토론
+                  </p>
+                </div>
+              </div>
+
+              <!-- Activity 4 -->
+              <div class="py-7 sm:py-8 grid grid-cols-1 sm:grid-cols-12 gap-2.5 sm:gap-6 items-baseline">
+                <div class="sm:col-span-4 text-[13.5px] font-medium text-muted tabular-nums">
+                  2024.12 – 2025.06
+                </div>
+                <div class="sm:col-span-8">
+                  <h3 class="text-[1.125rem] font-semibold tracking-[-0.015em] text-ink mb-1.5">
+                    차해나 국어 연구소
+                  </h3>
+                  <p class="text-[15px] leading-[1.68] text-muted">
+                    수강생 국어 질의응답(Q&amp;A) 및 학습 관리 조교
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills & Tools Section -->
+    <section id="skills" class="bg-linen border-t border-stone-200/75 py-20 sm:py-28">
+      <div class="max-w-6xl mx-auto px-6 sm:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+          <div>
+            <p class="text-[13px] font-medium tracking-[0.04em] text-muted mb-2.5">
+              Skills &amp; Tools
+            </p>
+            <h2 class="text-balance text-[1.75rem] sm:text-[2.2rem] font-semibold tracking-[-0.025em] leading-[1.24] text-ink">
+              생각을 구조화하고 공유하는 도구들
+            </h2>
+          </div>
+          <p class="text-[14px] text-muted">
+            데이터 모델링 · 학술 리서치 · AI 워크플로우
+          </p>
+        </div>
+
+        <div class="rounded-3xl bg-white border border-stone-200/80 overflow-hidden">
+          <div class="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-stone-200/80">
+            <!-- Group 1: Data & Ontology -->
+            <div class="p-8 sm:p-9">
+              <p class="text-[12.5px] font-medium text-muted tabular-nums mb-2">01</p>
+              <h3 class="text-[1.15rem] font-semibold tracking-[-0.015em] text-ink mb-6">
+                Data &amp; Ontology
+              </h3>
+              <ul class="space-y-4 text-[15px]">
+                <li class="pt-3 first:pt-0 border-t first:border-t-0 border-stone-200/65">
+                  <div class="font-medium text-ink">Neo4j Aura</div>
+                  <div class="text-[13.5px] text-muted mt-0.5">그래프 데이터베이스 설계 및 노드·관계 구축</div>
+                </li>
+                <li class="pt-3 border-t border-stone-200/65">
+                  <div class="font-medium text-ink">Cypher</div>
+                  <div class="text-[13.5px] text-muted mt-0.5">경로 탐색 및 중심성·계보 질의 작성</div>
+                </li>
+                <li class="pt-3 border-t border-stone-200/65">
+                  <div class="font-medium text-ink">Excel / CSV</div>
+                  <div class="text-[13.5px] text-muted mt-0.5">문헌 데이터 정제, 스키마 매핑 및 예산 정산</div>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Group 2: Research & Writing -->
+            <div class="p-8 sm:p-9">
+              <p class="text-[12.5px] font-medium text-muted tabular-nums mb-2">02</p>
+              <h3 class="text-[1.15rem] font-semibold tracking-[-0.015em] text-ink mb-6">
+                Research &amp; Writing
+              </h3>
+              <ul class="space-y-4 text-[15px]">
+                <li class="pt-3 first:pt-0 border-t first:border-t-0 border-stone-200/65">
+                  <div class="font-medium text-ink">학술 문헌 고증</div>
+                  <div class="text-[13.5px] text-muted mt-0.5">원전 텍스트 기반 개념 맥락화 및 환각 검증</div>
+                </li>
+                <li class="pt-3 border-t border-stone-200/65">
+                  <div class="font-medium text-ink">연구 기획서·보고서 작성</div>
+                  <div class="text-[13.5px] text-muted mt-0.5">핵심 질문 설계, 발표 구성 및 공공 협력 제안서</div>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Group 3: AI & Web -->
+            <div class="p-8 sm:p-9">
+              <p class="text-[12.5px] font-medium text-muted tabular-nums mb-2">03</p>
+              <h3 class="text-[1.15rem] font-semibold tracking-[-0.015em] text-ink mb-6">
+                AI &amp; Web
+              </h3>
+              <ul class="space-y-4 text-[15px]">
+                <li class="pt-3 first:pt-0 border-t first:border-t-0 border-stone-200/65">
+                  <div class="font-medium text-ink">Google AI Studio</div>
+                  <div class="text-[13.5px] text-muted mt-0.5">인터랙티브 아카이브 프로토타이핑 및 배포</div>
+                </li>
+                <li class="pt-3 border-t border-stone-200/65">
+                  <div class="font-medium text-ink">Prompt Engineering</div>
+                  <div class="text-[13.5px] text-muted mt-0.5">학습자 맞춤형 프롬프트 설계 및 윤리 가이드</div>
+                </li>
+                <li class="pt-3 border-t border-stone-200/65">
+                  <div class="font-medium text-ink">GitHub Pages</div>
+                  <div class="text-[13.5px] text-muted mt-0.5">정적 웹 아카이브 및 포트폴리오 퍼블리싱</div>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-cream border-t border-stone-200/80 py-14 sm:py-16">
+    <div class="max-w-6xl mx-auto px-6 sm:px-8">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-8">
+        <div>
+          <p class="text-[14px] font-semibold tracking-[0.08em] text-ink mb-2">JIWON YOUN</p>
+          <p class="text-[13.5px] text-muted">
+            © 2026 Jiwon Youn · Department of Sociology, Korea University.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-x-6 gap-y-3 text-[13.5px] font-medium text-muted">
+          <a
+            href="https://innatmang.ai.studio/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1 hover:text-ink transition-colors duration-150 whitespace-nowrap"
+          >
+            <span>마르크스 아카이브</span>
+            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5" aria-hidden="true"></i>
+          </a>
+
+          <a
+            href="mailto:jiwoni20040903@gmail.com"
+            class="hover:text-ink transition-colors duration-150 whitespace-nowrap"
+          >
+            jiwoni20040903@gmail.com
+          </a>
+
+          <button
+            id="copy-email-btn"
+            type="button"
+            class="inline-flex items-center gap-1.5 rounded-full border border-stone-200/90 bg-white px-3.5 py-1.5 text-[12.5px] font-medium text-ink hover:border-stone-400 transition-colors duration-150 whitespace-nowrap"
+          >
+            <i data-lucide="copy" class="w-3.5 h-3.5" aria-hidden="true"></i>
+            <span id="copy-email-label">이메일 복사</span>
+          </button>
+
+          <a
+            href="#top"
+            class="inline-flex items-center gap-1 hover:text-ink transition-colors duration-150 whitespace-nowrap"
+          >
+            <span>Top</span>
+            <i data-lucide="arrow-up" class="w-3.5 h-3.5" aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Case Study Detail Modal -->
+  <div
+    id="project-modal"
+    class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-zinc-950/45 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+    aria-hidden="true"
+  >
+    <div
+      id="modal-panel"
+      class="modal-panel relative w-full max-w-3xl max-h-[88vh] flex flex-col rounded-3xl bg-cream border border-stone-200/90 shadow-2xl overflow-hidden"
+    >
+      <!-- Watercolor Modal Header Strip -->
+      <div id="modal-banner" class="relative h-28 sm:h-32 shrink-0 border-b border-stone-200/75 overflow-hidden">
+        <div class="paper-grain absolute inset-0 opacity-75"></div>
+        <div id="modal-banner-art" class="absolute inset-0"></div>
+        <div class="relative z-10 h-full px-6 sm:px-9 flex items-end justify-between pb-4">
+          <p id="modal-category" class="text-[13px] font-medium text-ink/80 tabular-nums"></p>
+          <button
+            id="modal-close-btn"
+            type="button"
+            aria-label="상세 창 닫기"
+            class="absolute top-4 right-4 sm:top-5 sm:right-5 inline-flex items-center justify-center w-10 h-10 rounded-full bg-white/88 backdrop-blur-md border border-stone-200/90 text-ink hover:bg-white hover:border-ink transition-colors duration-150"
+          >
+            <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Scrollable Case Study Content -->
+      <div class="modal-scroll overflow-y-auto px-6 sm:px-9 py-7 sm:py-8 space-y-8">
+        <!-- Title & Affiliation -->
+        <div>
+          <h2 id="modal-title" class="text-[1.5rem] sm:text-[1.9rem] font-semibold tracking-[-0.025em] leading-[1.25] text-ink mb-2.5"></h2>
+          <p id="modal-subtitle" class="text-[15px] sm:text-[16px] leading-[1.6] text-muted mb-5"></p>
+
+          <div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-stone-200/80 text-[13.5px]">
+            <div class="text-muted">
+              <span class="font-medium text-ink mr-2">소속</span>
+              <span id="modal-affiliation"></span>
+            </div>
+            <div id="modal-external-wrap"></div>
+          </div>
+        </div>
+
+        <!-- Quantitative Metrics Row (Unboxed Editorial Grid) -->
+        <div
+          id="modal-metrics"
+          class="grid grid-cols-2 sm:grid-cols-4 gap-4 py-5 border-y border-stone-200/80"
+        ></div>
+
+        <!-- Background & Planning -->
+        <div>
+          <h3 class="text-[13px] font-semibold tracking-[0.03em] text-muted mb-2.5">
+            문제 및 기획
+          </h3>
+          <p id="modal-background" class="text-[15px] leading-[1.78] text-ink/90"></p>
+        </div>
+
+        <!-- Role (Jiwon Yoon) -->
+        <div class="pt-6 border-t border-stone-200/75">
+          <h3 class="text-[13px] font-semibold tracking-[0.03em] text-muted mb-2.5">
+            담당 역할 (윤지원)
+          </h3>
+          <p id="modal-role" class="text-[15px] leading-[1.78] text-ink/90"></p>
+        </div>
+
+        <!-- Key Outcomes -->
+        <div class="pt-6 border-t border-stone-200/75">
+          <h3 class="text-[13px] font-semibold tracking-[0.03em] text-muted mb-4">
+            주요 성과
+          </h3>
+          <ol id="modal-outcomes" class="space-y-3.5"></ol>
+        </div>
+
+        <!-- Tools & Methods -->
+        <div class="pt-6 border-t border-stone-200/75">
+          <h3 class="text-[13px] font-semibold tracking-[0.03em] text-muted mb-2.5">
+            사용 도구 및 역량
+          </h3>
+          <p id="modal-tools" class="text-[14.5px] leading-[1.7] text-ink/90"></p>
+        </div>
+      </div>
+
+      <!-- Modal Footer: Switch Between Case Studies -->
+      <div class="shrink-0 px-6 sm:px-9 py-4 bg-linen/70 border-t border-stone-200/80 flex items-center justify-between gap-4">
+        <button
+          id="modal-switch-btn"
+          type="button"
+          class="inline-flex items-center gap-1.5 text-[13.5px] font-medium text-ink hover:opacity-75 transition-opacity whitespace-nowrap"
+        ></button>
+        <button
+          id="modal-footer-close"
+          type="button"
+          class="rounded-full border border-stone-300 bg-white px-4 py-1.5 text-[13px] font-medium text-ink hover:border-ink transition-colors duration-150 whitespace-nowrap"
+        >
+          닫기
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const PROJECTS = {
+        'marx-archive': {
+          id: 'marx-archive',
+          otherId: 'link-ai',
+          otherLabel: '다음 프로젝트: LINK:AI 보기',
+          category: 'Knowledge Graph DB · 2026.09 – 2026.12',
+          bannerClass: 'wc-card-marx',
+          bannerSvg: `
+            <svg class="w-full h-full opacity-90" viewBox="0 0 760 160" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M-20 112C140 42 290 128 450 74C575 32 670 68 780 44" stroke="#4338CA" stroke-opacity="0.24" stroke-width="1.4"/>
+              <path d="M40 34C190 96 340 28 505 88C610 126 690 96 780 116" stroke="#6D28D9" stroke-opacity="0.2" stroke-width="1.2"/>
+              <circle cx="450" cy="74" r="24" fill="#FFFFFF" fill-opacity="0.45"/>
+              <circle cx="450" cy="74" r="8" fill="#FFFFFF" stroke="#3730A3" stroke-opacity="0.65" stroke-width="1.75"/>
+              <circle cx="242" cy="86" r="5" fill="#FFFFFF" stroke="#4F46E5" stroke-opacity="0.45" stroke-width="1.4"/>
+              <circle cx="606" cy="64" r="5" fill="#FFFFFF" stroke="#7C3AED" stroke-opacity="0.45" stroke-width="1.4"/>
+            </svg>
+          `,
+          title: '마르크스 아카이브: 서구 사회학의 계보',
+          subtitle: 'Neo4j 지식그래프로 읽는 독일 관념론에서 비판이론·문화사회학까지의 사상사',
+          affiliation: '디지털인문학 응용 팀 프로젝트 (C팀 「인낫망」)',
+          externalUrl: 'https://innatmang.ai.studio/',
+          externalLabel: '아카이브 웹 바로가기',
+          metrics: [
+            { value: '77 Nodes', label: '인물·저서·개념·사조·시대' },
+            { value: '205 Edges', label: '사상 계보 관계망' },
+            { value: '26 pts', label: '마르크스 허브 점수 (3.7×)' },
+            { value: '71 Paths', label: '독일 고전철학 전유 경로' },
+          ],
+          background:
+            '파편적으로 암기되던 서구 사회이론의 계보를 인물(12)·저서(23)·개념(24)·사조(9)·시대(9) 총 77개 노드와 205개 관계로 구조화하고, 입문자용 인터랙티브 웹 아카이브를 구축했습니다.',
+          role:
+            '사회학 전공자로서 현대 사회이론(아비투스, 공론장 등)의 계보 맥락화 및 데이터 입력, 3대 핵심 질문(KQ1~KQ3) 기반 기획서 최종 수정, 최종 발표(18슬라이드) 및 결과보고서 작성 총괄.',
+          outcomes: [
+            "마르크스 계승이 초기 '옹호적 승계(2건)'에서 20세기 중후반 '비판적 승계(15건)'로 이동함을 규명",
+            '허브 점수 26점(공동 2위 헤겔·아도르노 대비 3.7배) 및 《1844년 초고》의 결절점 도출',
+            '독일 고전철학 전유 경로 71개 유형화',
+          ],
+          tools: 'Neo4j Aura · Cypher · Excel / CSV · Google AI Studio · 학술 문헌 고증 · 연구 기획서 및 결과보고서 작성',
+        },
+        'link-ai': {
+          id: 'link-ai',
+          otherId: 'marx-archive',
+          otherLabel: '이전 프로젝트: 마르크스 아카이브 보기',
+          category: 'Social Impact & AI · 2026.02 – 2026.08',
+          bannerClass: 'wc-card-linkai',
+          bannerSvg: `
+            <svg class="w-full h-full opacity-90" viewBox="0 0 760 160" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M120 142C120 76 176 28 258 28C258 94 202 142 120 142Z" fill="#FFFFFF" fill-opacity="0.38" stroke="#3F6212" stroke-opacity="0.16"/>
+              <path d="M402 142C402 76 346 28 264 28C264 94 320 142 402 142Z" fill="#FFFFFF" fill-opacity="0.44" stroke="#9D174D" stroke-opacity="0.14"/>
+              <path d="M80 116C210 62 340 120 490 74C590 44 668 68 740 52" stroke="#18181B" stroke-opacity="0.15" stroke-width="1.3"/>
+              <circle cx="490" cy="74" r="7" fill="#FFFFFF" stroke="#18181B" stroke-opacity="0.35" stroke-width="1.5"/>
+            </svg>
+          `,
+          title: 'LINK:AI — 청소년 AI 리터러시 지원 사업',
+          subtitle: '디지털 교육 격차 해소를 위한 AI 리터러시 가이드북 제작 및 현장 워크숍',
+          affiliation: '고려대학교 지속가능원 체인지 메이커스 · 서울시자원봉사센터 서울동행',
+          externalUrl: null,
+          externalLabel: null,
+          metrics: [
+            { value: '20 Pages', label: '맞춤형 AI 가이드북' },
+            { value: '53만 원', label: '지원 예산 집행·정산' },
+            { value: 'Workshop', label: '고등학생 현장 실습' },
+            { value: 'Public Model', label: '공공기관 협력 제안서' },
+          ],
+          background:
+            '경제적 여건에 따른 AI 활용 역량 격차가 학습·입시 불평등으로 이어지는 문제를 해결하고자 성북구 청소년 대상 실태조사를 수행하고 교육 자료를 제작했습니다.',
+          role:
+            '팀 총무로서 지원 예산(53만 원) 집행 및 정산 총괄, 교사 인터뷰·설문조사 기반 20장 분량 AI 리터러시 가이드북(기초 이해·프롬프트 작성법·윤리·학습법) 기획·제작, 고등학생 대상 실습 워크숍 진행, 공공기관 연계 협력 제안서 작성.',
+          outcomes: [
+            '20장 분량의 청소년 맞춤형 AI 리터러시 가이드북 제작',
+            '고등학생 대상 실습 워크숍 운영',
+            '학생 팀 단독 모집의 구조적 한계를 보완하기 위한 공공기관 협력 제안서 도출',
+          ],
+          tools: 'Prompt Engineering · 설문 및 교사 인터뷰 리서치 · Excel 예산 관리 · 교육 커리큘럼 기획 · 공공기관 협력 제안서 작성',
+        },
+      };
+
+      // DOM References
+      const modal = document.getElementById('project-modal');
+      const modalBanner = document.getElementById('modal-banner');
+      const modalBannerArt = document.getElementById('modal-banner-art');
+      const modalCategory = document.getElementById('modal-category');
+      const modalTitle = document.getElementById('modal-title');
+      const modalSubtitle = document.getElementById('modal-subtitle');
+      const modalAffiliation = document.getElementById('modal-affiliation');
+      const modalExternalWrap = document.getElementById('modal-external-wrap');
+      const modalMetrics = document.getElementById('modal-metrics');
+      const modalBackground = document.getElementById('modal-background');
+      const modalRole = document.getElementById('modal-role');
+      const modalOutcomes = document.getElementById('modal-outcomes');
+      const modalTools = document.getElementById('modal-tools');
+      const modalSwitchBtn = document.getElementById('modal-switch-btn');
+      const modalCloseBtn = document.getElementById('modal-close-btn');
+      const modalFooterClose = document.getElementById('modal-footer-close');
+
+      const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
+      const mobileNavPanel = document.getElementById('mobile-nav-panel');
+      const copyEmailBtn = document.getElementById('copy-email-btn');
+      const copyEmailLabel = document.getElementById('copy-email-label');
+
+      let activeProjectId = null;
+      let lastTriggerEl = null;
+
+      function renderIcons() {
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+          window.lucide.createIcons();
+        }
+      }
+
+      function populateModal(projectId) {
+        const project = PROJECTS[projectId];
+        if (!project) return;
+        activeProjectId = projectId;
+
+        modalBanner.className =
+          'relative h-28 sm:h-32 shrink-0 border-b border-stone-200/75 overflow-hidden ' +
+          project.bannerClass;
+        modalBannerArt.innerHTML = project.bannerSvg;
+        modalCategory.textContent = project.category;
+        modalTitle.textContent = project.title;
+        modalSubtitle.textContent = project.subtitle;
+        modalAffiliation.textContent = project.affiliation;
+
+        if (project.externalUrl) {
+          modalExternalWrap.innerHTML = `
+            <a
+              href="${project.externalUrl}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 rounded-full bg-ink text-cream px-4 py-1.5 text-[13px] font-medium hover:bg-zinc-800 transition-colors duration-150 whitespace-nowrap"
+            >
+              <span>${project.externalLabel}</span>
+              <i data-lucide="arrow-up-right" class="w-3.5 h-3.5" aria-hidden="true"></i>
+            </a>
+          `;
+        } else {
+          modalExternalWrap.innerHTML = '';
+        }
+
+        modalMetrics.innerHTML = project.metrics
+          .map(
+            (m) => `
+              <div>
+                <div class="text-[1.05rem] sm:text-[1.15rem] font-semibold tracking-[-0.02em] text-ink tabular-nums">${m.value}</div>
+                <div class="text-[12.5px] text-muted mt-0.5">${m.label}</div>
+              </div>
+            `
+          )
+          .join('');
+
+        modalBackground.textContent = project.background;
+        modalRole.textContent = project.role;
+
+        modalOutcomes.innerHTML = project.outcomes
+          .map(
+            (item, idx) => `
+              <li class="flex items-start gap-3.5 text-[15px] leading-[1.72] text-ink/90">
+                <span class="text-[12.5px] font-semibold text-muted tabular-nums pt-1 shrink-0">0${idx + 1}</span>
+                <span>${item}</span>
+              </li>
+            `
+          )
+          .join('');
+
+        modalTools.textContent = project.tools;
+
+        modalSwitchBtn.innerHTML = `
+          <span>${project.otherLabel}</span>
+          <i data-lucide="arrow-right" class="w-3.5 h-3.5" aria-hidden="true"></i>
+        `;
+        modalSwitchBtn.dataset.targetProject = project.otherId;
+
+        renderIcons();
+      }
+
+      function openModal(projectId, triggerEl) {
+        lastTriggerEl = triggerEl || document.activeElement;
+        populateModal(projectId);
+        modal.classList.add('is-open');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+
+        const scrollBody = modal.querySelector('.modal-scroll');
+        if (scrollBody) scrollBody.scrollTop = 0;
+
+        window.setTimeout(() => {
+          modalCloseBtn.focus();
+        }, 40);
+      }
+
+      function closeModal() {
+        if (!modal.classList.contains('is-open')) return;
+        modal.classList.remove('is-open');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+
+        if (lastTriggerEl && typeof lastTriggerEl.focus === 'function') {
+          lastTriggerEl.focus();
+        }
+      }
+
+      // Project Card Triggers (Click & Keyboard Enter/Space)
+      document.querySelectorAll('[data-project-trigger]').forEach((card) => {
+        const projectId = card.getAttribute('data-project-trigger');
+        card.addEventListener('click', () => openModal(projectId, card));
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openModal(projectId, card);
+          }
+        });
+      });
+
+      // Modal Controls
+      modalCloseBtn.addEventListener('click', closeModal);
+      modalFooterClose.addEventListener('click', closeModal);
+
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) {
+          closeModal();
+        }
+      });
+
+      modalSwitchBtn.addEventListener('click', () => {
+        const nextId = modalSwitchBtn.dataset.targetProject;
+        if (nextId) {
+          populateModal(nextId);
+          const scrollBody = modal.querySelector('.modal-scroll');
+          if (scrollBody) scrollBody.scrollTop = 0;
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.classList.contains('is-open')) {
+          closeModal();
+        }
+      });
+
+      // Mobile Navigation Drawer
+      if (mobileMenuToggle && mobileNavPanel) {
+        mobileMenuToggle.addEventListener('click', () => {
+          const isOpen = !mobileNavPanel.classList.contains('hidden');
+          mobileNavPanel.classList.toggle('hidden');
+          mobileMenuToggle.setAttribute('aria-expanded', String(!isOpen));
+          mobileMenuToggle.setAttribute('aria-label', isOpen ? '메뉴 열기' : '메뉴 닫기');
+          mobileMenuToggle.innerHTML = isOpen
+            ? '<i data-lucide="menu" class="w-4 h-4" aria-hidden="true"></i>'
+            : '<i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>';
+          renderIcons();
+        });
+
+        document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+          link.addEventListener('click', () => {
+            mobileNavPanel.classList.add('hidden');
+            mobileMenuToggle.setAttribute('aria-expanded', 'false');
+            mobileMenuToggle.setAttribute('aria-label', '메뉴 열기');
+            mobileMenuToggle.innerHTML = '<i data-lucide="menu" class="w-4 h-4" aria-hidden="true"></i>';
+            renderIcons();
+          });
+        });
+      }
+
+      // Copy Email with Inline Confirmation (No window.alert)
+      if (copyEmailBtn && copyEmailLabel) {
+        let copyTimer = null;
+        copyEmailBtn.addEventListener('click', async () => {
+          const email = 'jiwoni20040903@gmail.com';
+          try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              await navigator.clipboard.writeText(email);
+            } else {
+              const tempInput = document.createElement('textarea');
+              tempInput.value = email;
+              tempInput.setAttribute('readonly', '');
+              tempInput.style.position = 'fixed';
+              tempInput.style.opacity = '0';
+              document.body.appendChild(tempInput);
+              tempInput.select();
+              document.execCommand('copy');
+              document.body.removeChild(tempInput);
+            }
+            copyEmailLabel.textContent = '복사 완료';
+            if (copyTimer) window.clearTimeout(copyTimer);
+            copyTimer = window.setTimeout(() => {
+              copyEmailLabel.textContent = '이메일 복사';
+            }, 2200);
+          } catch (_) {
+            copyEmailLabel.textContent = 'jiwoni20040903@gmail.com';
+          }
+        });
+      }
+
+      // Initialize Lucide Icons on Load
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', renderIcons);
+      } else {
+        renderIcons();
+      }
+    })();
+  </script>
+</body>
+</html>

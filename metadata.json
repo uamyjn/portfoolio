@@ -1,0 +1,6 @@
+{
+  "name": "JIWON YOON — Humanist Sociology & Data Structuring Portfolio",
+  "description": "고려대학교 사회학과 윤지원의 포트폴리오 웹사이트. 지식그래프 DB(마르크스 아카이브)와 청소년 AI 리터러시 지원 사업(LINK:AI)을 비롯한 학술·기획 프로젝트를 소개합니다.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
